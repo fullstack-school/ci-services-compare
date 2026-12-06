@@ -1,0 +1,7 @@
+{
+  "name": "ci-services-compare",
+  "title": "GitHub Actions services vs Docker Compose vs Testcontainers",
+  "article": "https://fullstack.school/github-actions-services-vs-docker-compose/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

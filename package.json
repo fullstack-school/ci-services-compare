@@ -1,0 +1,32 @@
+{
+  "name": "ci-services-compare",
+  "private": true,
+  "type": "module",
+  "description": "The same HTTP permission tests run against Postgres three ways in GitHub Actions: service containers, Docker Compose and Testcontainers, timed.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "test:http": "node --test test/http/*.test.ts",
+    "test:tc": "node --test test/testcontainers/*.test.ts",
+    "start": "node src/server.ts",
+    "measure": "node scripts/measure.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@testcontainers/postgresql": "12.2.2",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "testcontainers": "12.2.2",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

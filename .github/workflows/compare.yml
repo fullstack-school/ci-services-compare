@@ -1,0 +1,78 @@
+# The same permission tests, three ways to get Postgres and the API running, side by side.
+# Runs on every push to main; the measure step re-runs it by hand (workflow_dispatch) to collect timings.
+name: compare
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  # #region services
+  services:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18-alpine
+        command: postgres -c fsync=off -c synchronous_commit=off
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 1s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - name: Start the API on the runner
+        run: |
+          node src/server.ts > api.log 2>&1 &
+          for i in $(seq 50); do curl -sf localhost:3000/health && exit 0; sleep 0.2; done
+          cat api.log; exit 1
+      - run: npm run test:http
+  # #endregion
+
+  # #region compose
+  compose:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - name: Build the API image and wait for both health checks
+        run: docker compose up -d --wait --build
+      - run: npm run test:http
+      - if: failure()
+        run: docker compose logs
+  # #endregion
+
+  # #region testcontainers
+  testcontainers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - name: Tests start their own Postgres
+        run: npm run test:tc
+  # #endregion
+
+  # The Compose job without --wait: `up -d` returns once the containers have started,
+  # not once the API answers. Allowed to fail; the measure script counts how often it does.
+  # #region nowait
+  compose-no-wait:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: docker compose up -d --build
+      - run: npm run test:http
+  # #endregion
