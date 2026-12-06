@@ -1,0 +1,369 @@
+{
+  "repo": "fullstack-school/ci-services-compare",
+  "runs": [
+    {
+      "id": 47699007946,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47699007946",
+      "created": "2026-12-06T20:39:41Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698999862,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698999862",
+      "created": "2026-12-06T20:39:36Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698996475,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698996475",
+      "created": "2026-12-06T20:39:34Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698850136,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698850136",
+      "created": "2026-12-06T20:38:05Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698848205,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698848205",
+      "created": "2026-12-06T20:38:04Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698841757,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698841757",
+      "created": "2026-12-06T20:38:00Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698837730,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698837730",
+      "created": "2026-12-06T20:37:58Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698690499,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698690499",
+      "created": "2026-12-06T20:36:29Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698686030,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698686030",
+      "created": "2026-12-06T20:36:27Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698681312,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698681312",
+      "created": "2026-12-06T20:36:24Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698677867,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698677867",
+      "created": "2026-12-06T20:36:22Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698502647,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698502647",
+      "created": "2026-12-06T20:34:43Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698500419,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698500419",
+      "created": "2026-12-06T20:34:42Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698494423,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698494423",
+      "created": "2026-12-06T20:34:39Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698492084,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698492084",
+      "created": "2026-12-06T20:34:37Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    },
+    {
+      "id": 47698370168,
+      "url": "https://github.com/fullstack-school/ci-services-compare/actions/runs/47698370168",
+      "created": "2026-12-06T20:33:26Z",
+      "sha": "27c48b1e9eacb3113f844ba3a90eef4fb5ce68a4"
+    }
+  ],
+  "summary": [
+    {
+      "job": "services-docs-options",
+      "runs": 16,
+      "failed": 0,
+      "medianSeconds": 48.5,
+      "minSeconds": 34,
+      "maxSeconds": 57,
+      "steps": [
+        {
+          "step": "Set up job",
+          "medianSeconds": 2
+        },
+        {
+          "step": "Initialize containers",
+          "medianSeconds": 19
+        },
+        {
+          "step": "Run actions/checkout@v7",
+          "medianSeconds": 3
+        },
+        {
+          "step": "Run actions/setup-node@v7",
+          "medianSeconds": 4
+        },
+        {
+          "step": "Run npm ci",
+          "medianSeconds": 15
+        },
+        {
+          "step": "Start the API on the runner",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Run npm run test:http",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/setup-node@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/checkout@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Stop containers",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Complete job",
+          "medianSeconds": 0
+        }
+      ]
+    },
+    {
+      "job": "compose",
+      "runs": 16,
+      "failed": 0,
+      "medianSeconds": 42.5,
+      "minSeconds": 31,
+      "maxSeconds": 63,
+      "steps": [
+        {
+          "step": "Set up job",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Run actions/checkout@v7",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Run actions/setup-node@v7",
+          "medianSeconds": 3
+        },
+        {
+          "step": "Run npm ci",
+          "medianSeconds": 13
+        },
+        {
+          "step": "Docker and Compose versions",
+          "medianSeconds": 1.5
+        },
+        {
+          "step": "Build the API image and wait for both health checks",
+          "medianSeconds": 14.5
+        },
+        {
+          "step": "Run npm run test:http",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Run docker compose logs",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/setup-node@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/checkout@v7",
+          "medianSeconds": 0.5
+        },
+        {
+          "step": "Complete job",
+          "medianSeconds": 0
+        }
+      ]
+    },
+    {
+      "job": "services",
+      "runs": 16,
+      "failed": 0,
+      "medianSeconds": 36.5,
+      "minSeconds": 29,
+      "maxSeconds": 48,
+      "steps": [
+        {
+          "step": "Set up job",
+          "medianSeconds": 1.5
+        },
+        {
+          "step": "Initialize containers",
+          "medianSeconds": 8
+        },
+        {
+          "step": "Run actions/checkout@v7",
+          "medianSeconds": 1.5
+        },
+        {
+          "step": "Run actions/setup-node@v7",
+          "medianSeconds": 4.5
+        },
+        {
+          "step": "Run npm ci",
+          "medianSeconds": 14
+        },
+        {
+          "step": "Start the API on the runner",
+          "medianSeconds": 0.5
+        },
+        {
+          "step": "Run npm run test:http",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/setup-node@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/checkout@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Stop containers",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Complete job",
+          "medianSeconds": 0
+        }
+      ]
+    },
+    {
+      "job": "testcontainers",
+      "runs": 16,
+      "failed": 0,
+      "medianSeconds": 34,
+      "minSeconds": 25,
+      "maxSeconds": 45,
+      "steps": [
+        {
+          "step": "Set up job",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Run actions/checkout@v7",
+          "medianSeconds": 3
+        },
+        {
+          "step": "Run actions/setup-node@v7",
+          "medianSeconds": 4
+        },
+        {
+          "step": "Run npm ci",
+          "medianSeconds": 16
+        },
+        {
+          "step": "Tests start their own Postgres",
+          "medianSeconds": 8
+        },
+        {
+          "step": "Post Run actions/setup-node@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/checkout@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Complete job",
+          "medianSeconds": 0
+        }
+      ]
+    },
+    {
+      "job": "compose-no-wait",
+      "runs": 16,
+      "failed": 0,
+      "medianSeconds": 39,
+      "minSeconds": 24,
+      "maxSeconds": 54,
+      "steps": [
+        {
+          "step": "Set up job",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Run actions/checkout@v7",
+          "medianSeconds": 2
+        },
+        {
+          "step": "Run actions/setup-node@v7",
+          "medianSeconds": 3.5
+        },
+        {
+          "step": "Run npm ci",
+          "medianSeconds": 12
+        },
+        {
+          "step": "Run docker compose up -d --build",
+          "medianSeconds": 14
+        },
+        {
+          "step": "Run npm run test:http",
+          "medianSeconds": 1
+        },
+        {
+          "step": "Post Run actions/setup-node@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Post Run actions/checkout@v7",
+          "medianSeconds": 0
+        },
+        {
+          "step": "Complete job",
+          "medianSeconds": 0
+        }
+      ]
+    }
+  ],
+  "serviceWaits": [
+    {
+      "job": "services-docs-options",
+      "medianSeconds": 13.9,
+      "minSeconds": 13,
+      "maxSeconds": 15.3,
+      "runs": 16
+    },
+    {
+      "job": "services",
+      "medianSeconds": 2,
+      "minSeconds": 2,
+      "maxSeconds": 6.4,
+      "runs": 16
+    }
+  ]
+}

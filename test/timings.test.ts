@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Job, median, seconds, summarize } from '../scripts/lib/timings.ts';
+import { type Job, median, seconds, serviceWait, summarize } from '../scripts/lib/timings.ts';
 
 test('median of odd and even counts', () => {
   assert.equal(median([3, 1, 2]), 2);
@@ -44,4 +44,15 @@ test('summarize groups jobs by name, counts failures and takes step medians', ()
   );
   assert.equal(services.steps[0].medianSeconds, 2);
   assert.equal(compose.failed, 1);
+});
+
+test('serviceWait reads the wait for healthy services from a job log', () => {
+  const log = [
+    '2026-12-06T20:33:41.6280364Z ##[group]Waiting for all services to be ready',
+    '2026-12-06T20:33:43.6412175Z ##[command]/usr/bin/docker inspect --format=…',
+    '2026-12-06T20:33:55.1265851Z healthy',
+    '2026-12-06T20:33:55.1279436Z postgres service is healthy.',
+  ].join('\n');
+  assert.equal(serviceWait(log), 13.5);
+  assert.equal(serviceWait('no services here'), null);
 });

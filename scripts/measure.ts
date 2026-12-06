@@ -1,7 +1,8 @@
 // Reads the latest runs of the compare workflow from the GitHub API and writes results/timings.json.
-// Usage: node scripts/measure.ts [runs=12] [commit]   (default: the newest commit with a run)   (GITHUB_TOKEN is optional; it only raises the rate limit)
+// Usage: node scripts/measure.ts [runs=12] [commit]   (default commit: the newest one with a run)
+// GITHUB_TOKEN raises the rate limit and lets it read job logs for the service-container waits.
 import { writeFileSync } from 'node:fs';
-import { type Job, summarize } from './lib/timings.ts';
+import { type Job, median, serviceWait, summarize } from './lib/timings.ts';
 
 const repo = process.env.GITHUB_REPOSITORY ?? 'fullstack-school/ci-services-compare';
 const want = Number(process.argv[2] ?? 12);
@@ -26,6 +27,26 @@ const jobs: Job[] = [];
 for (const run of runs) jobs.push(...(await get(`/actions/runs/${run.id}/jobs?per_page=50`)).jobs);
 
 const summary = summarize(jobs);
+
+// Job logs need a token (any token that can read public repos). Without one, skip the service waits.
+const waits: Record<string, number[]> = {};
+if (process.env.GITHUB_TOKEN) {
+  for (const job of jobs as (Job & { id: number })[]) {
+    if (!job.name.startsWith('services')) continue;
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/jobs/${job.id}/logs`, {
+      headers,
+    });
+    const wait = res.ok ? serviceWait(await res.text()) : null;
+    if (wait !== null) waits[job.name] = [...(waits[job.name] ?? []), wait];
+  }
+}
+const serviceWaits = Object.entries(waits).map(([job, values]) => ({
+  job,
+  medianSeconds: median(values),
+  minSeconds: Math.min(...values),
+  maxSeconds: Math.max(...values),
+  runs: values.length,
+}));
 writeFileSync(
   'results/timings.json',
   `${JSON.stringify(
@@ -40,11 +61,15 @@ writeFileSync(
         }),
       ),
       summary,
+      serviceWaits,
     },
     null,
     2,
   )}\n`,
 );
+for (const w of serviceWaits) {
+  console.log(`${w.job.padEnd(28)} waited for healthy Postgres: median ${w.medianSeconds}s`);
+}
 for (const s of summary) {
   console.log(
     `${s.job.padEnd(28)} median ${s.medianSeconds}s  (${s.minSeconds}-${s.maxSeconds}s, ${s.runs} runs, ${s.failed} failed)`,

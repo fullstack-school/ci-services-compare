@@ -52,3 +52,15 @@ export function summarize(jobs: Job[]) {
   });
 }
 // #endregion
+
+// #region serviceWait
+// How long the runner waited for service health checks before the first step, from a job's log:
+// "##[group]Waiting for all services to be ready" until the last "service is healthy." line.
+export function serviceWait(log: string): number | null {
+  const stamp = (line: string | undefined) => (line ? Date.parse(line.slice(0, 28)) : Number.NaN);
+  const lines = log.split('\n');
+  const start = stamp(lines.find((l) => l.includes('Waiting for all services to be ready')));
+  const end = stamp(lines.findLast((l) => /service is healthy\.$/.test(l.trimEnd())));
+  return Number.isNaN(start) || Number.isNaN(end) ? null : Math.round((end - start) / 100) / 10;
+}
+// #endregion
