@@ -1,11 +1,14 @@
 # The same permission tests, three ways to get Postgres and the API running, side by side.
-# Runs on every push to main; the measure step re-runs it by hand (workflow_dispatch) to collect timings.
+# Runs on every push to main. To collect timings it is re-run by hand (workflow_dispatch) or by a
+# repository_dispatch event of type "measure", then `npm run measure` reads the job times.
 name: compare
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  repository_dispatch:
+    types: [measure]
 jobs:
   # #region services
   services:
