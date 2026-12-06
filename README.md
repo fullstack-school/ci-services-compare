@@ -6,13 +6,13 @@ One API, one suite of HTTP permission tests, and five GitHub Actions jobs that g
 
 ```console
 $ GITHUB_TOKEN=… npm run measure -- 16 27c48b1
-services-docs-options        waited for healthy Postgres: median 13.9s
-services                     waited for healthy Postgres: median 2s
-services-docs-options        median 48.5s  (34-57s, 16 runs, 0 failed)
-compose                      median 42.5s  (31-63s, 16 runs, 0 failed)
-services                     median 36.5s  (29-48s, 16 runs, 0 failed)
-testcontainers               median 34s  (25-45s, 16 runs, 0 failed)
-compose-no-wait              median 39s  (24-54s, 16 runs, 0 failed)
+services-docs-options waited for healthy Postgres: median 13.9s
+services              waited for healthy Postgres: median 2s
+services-docs-options median 48.5s  (34-57s, 16 runs, 0 failed)
+compose               median 42.5s  (31-63s, 16 runs, 0 failed)
+services              median 36.5s  (29-48s, 16 runs, 0 failed)
+testcontainers        median 34s  (25-45s, 16 runs, 0 failed)
+compose-no-wait       median 39s  (24-54s, 16 runs, 0 failed)
 ```
 
 ## What it shows

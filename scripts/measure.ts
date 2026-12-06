@@ -68,10 +68,10 @@ writeFileSync(
   )}\n`,
 );
 for (const w of serviceWaits) {
-  console.log(`${w.job.padEnd(28)} waited for healthy Postgres: median ${w.medianSeconds}s`);
+  console.log(`${w.job.padEnd(21)} waited for healthy Postgres: median ${w.medianSeconds}s`);
 }
 for (const s of summary) {
   console.log(
-    `${s.job.padEnd(28)} median ${s.medianSeconds}s  (${s.minSeconds}-${s.maxSeconds}s, ${s.runs} runs, ${s.failed} failed)`,
+    `${s.job.padEnd(21)} median ${s.medianSeconds}s  (${s.minSeconds}-${s.maxSeconds}s, ${s.runs} runs, ${s.failed} failed)`,
   );
 }
